@@ -9,7 +9,7 @@
 class Vector {
     int* data;
     int size;
-    int capacity{};
+    int capacity;
 public:
     Vector(); //ricordarsi di fare delete dopo
     Vector(int n);
@@ -28,6 +28,12 @@ public:
     const int& at(int index) const;
     int& operator[](int index);
     const int& operator[](int index) const;
+    void sort();
+    void sort(bool ascending);
+    void reverse();
+    int find(int value) const;
+    bool contains(int value) const;
+    void operator<<(const Vector& v) const;
 };
 
 

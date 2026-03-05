@@ -2,8 +2,9 @@
 // Created by Alessandro Falcari on 02/03/26.
 //
 #include "Vector.h"
-
 #include <cstdlib>
+#include <iostream>
+using namespace std;
 
 Vector::Vector() {
     data = nullptr;
@@ -116,5 +117,54 @@ int & Vector::operator[](int index) {
 const int & Vector::operator[](int index) const {
     return data[index];
 }
+
+void Vector::sort() {
+
+}
+
+void Vector::sort(bool ascending) {
+    //bubble sort
+    int n = size;
+    for (int i = 0; i < n; i++) {
+        if (ascending) {
+            for (int j = i + 1; j < n; j++) {
+                if (data[i] > data[j]) {
+                    //scambio
+                    int temp = data[i];
+                    data[i] = data[j];
+                    data[j] = temp;
+                }
+            }
+        }
+    }
+}
+
+void Vector::reverse() {
+    for (int i = 0; i < size / 2; i++) {
+        int temp = data[i];
+        data[i] = data[size - i - 1];
+        data[size - i - 1] = temp;
+    }
+}
+
+int Vector::find(int value) const {
+    for (int i = 0; i < size; i++) {
+        if (data[i] == value) { return i; }
+        else { return -1; } //non esiste l'elemento
+    }
+}
+
+bool Vector::contains(int value) const {
+    if (find(value) != -1) { return true; }
+    else { return false; }
+
+}
+
+void Vector::operator<<(const Vector &v) const {
+    for (int i = 0; i < v.getSize(); i++) {
+        cout << v[i];
+    }
+}
+
 
 
